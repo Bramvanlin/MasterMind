@@ -1,11 +1,11 @@
 package mastermind;
- 
+
 import java.util.Random;
- 
+
 import java.util.Scanner;
- 
+
 public class Mastermind {
- 
+
 	static String[] colors = { "Green", "Yellow", "Red", "Purple", "Orange", "Blue" };
 
 	static String[] codeMakerHole = { "", "", "", "" };
@@ -13,7 +13,7 @@ public class Mastermind {
 	static String[] codeBreakerHole = { "", "", "", "" };
 
 	static String[] secretCodeField = { "", "", "", "" };
- 
+
 	public static void main(String[] args) {
 
 		// ===========================================================================================================================================================================================================
@@ -21,9 +21,9 @@ public class Mastermind {
 		// Scanner
 
 		Scanner sc = new Scanner(System.in);
- 
+
 		// colors
- 
+
 		final String RESET = "\u001B[0m";
 
 		final String RED = "\u001B[31m";
@@ -37,9 +37,9 @@ public class Mastermind {
 		final String FEEDBACKW = "\u001b[47;1m";
 
 		final String WONTXT = "\u001b[43;1m";
- 
+
 		// ===========================================================================================================================================================================================================
- 
+
 		// CodeMaker-pins
 
 		String black = FEEDBACKB + WHITE + "Black" + RESET;
@@ -47,38 +47,36 @@ public class Mastermind {
 		String white = FEEDBACKW + BLACK + "White" + RESET;
 
 		String empty = "Empty";
- 
+
 		int gamesWon = 0;
- 
+
+		int currentRow;
+
+		int winCondition = 0;
+
 		boolean playing = true;
- 
+
+		// start of the game
+
 		// ===========================================================================================================================================================================================================
 
 		do {
- 
-			int currentRow = 0;
 
-			int winCondition = 0;
- 
 			// secret code is made
 
 			Random random = new Random();
 
-			secretCodeField[0] = colors[random.nextInt(colors.length)];
+			for (int i = 0; i != secretCodeField.length; i++) {
 
-			secretCodeField[1] = colors[random.nextInt(colors.length)];
+				secretCodeField[i] = colors[random.nextInt(colors.length)];
 
-			secretCodeField[2] = colors[random.nextInt(colors.length)];
+			}
 
-			secretCodeField[3] = colors[random.nextInt(colors.length)];
- 
 			// Hole 1
 
 // =========================================================================================================================================
 
 			for (currentRow = 1; currentRow <= 10; currentRow++) {
-
-//			should look like (secretCodeField.length)
 
 				for (String secretCodeField : secretCodeField) {
 
@@ -87,14 +85,12 @@ public class Mastermind {
 				}
 
 				winCondition = 0;
- 
+
 				System.out.println("\nRow " + currentRow);
 
-				// hole 1 input
+				// hole input
 
-				int j = 0;
-
-				for (j = 0; j < codeBreakerHole.length; j++) {
+				for (int j = 0; j < codeBreakerHole.length; j++) {
 
 					System.out.print("Choose a color that you want to place in hole " + (j + 1) + ": ");
 
@@ -125,12 +121,10 @@ public class Mastermind {
 					} while (correct == false);
 
 				}
- 
-				// win check
- 
-				// =======================================================================================================================================================================================================================
- 
+
 				// Holes check
+
+				// =======================================================================================================================================================================================================================
 
 				for (int i = 0; i < codeBreakerHole.length; i++) {
 
@@ -159,80 +153,77 @@ public class Mastermind {
 					}
 
 				}
- 
-				// =======================================================================================================================================================================================================================
- 
+
 				// Feedback
 
-				System.out.println(winCondition);
+				// =======================================================================================================================================================================================================================
 
 				System.out.println("\n=========================");
 
-				System.out.println("|" + codeMakerHole[0] + "|" + codeMakerHole[1] + "|" + codeMakerHole[2] + "|"
+				System.out.print("|");
 
-						+ codeMakerHole[3] + "|");
+				for (String pin : codeMakerHole) {
 
-				System.out.println("=========================");
+					System.out.print(pin + "|");
 
-				System.out.println("|" + codeBreakerHole[0] + "|" + codeBreakerHole[1] + "|" + codeBreakerHole[2] + "|"
+				}
 
-						+ codeBreakerHole[3] + "|");
+				System.out.println("\n=========================");
 
-				System.out.println("=========================\n");
+				System.out.print("|");
 
-				if (winCondition >= 4) {
+				for (String guess : codeBreakerHole) {
 
-					gamesWon = gamesWon += 1;
+					System.out.print(guess + "|");
+
+				}
+
+				System.out.println("\n=========================\n");
+
+				// win check
+
+				// =======================================================================================================================================================================================================================
+
+				if (winCondition >= codeMakerHole.length) {
+
+					gamesWon++;
 
 					System.out.println(WONTXT + "W in the chat. YOU WON!" + RESET);
 
-					System.out.println("You guessed the code in " + currentRow + " rows");
+					System.out.println("You guessed the code in " + currentRow + " row(s)");
 
-					System.out.println("\nDo you want to play again? Yes|No");
-
-					String awnser = sc.next();
-
-					if (awnser.equalsIgnoreCase("Yes")) {
-
-						System.out.println("Current wins: " + gamesWon + "\n");
-
-						break;
-
-					} else {
-
-						if (gamesWon < 2) {
-
-							System.out.println("You won: " + gamesWon + " game????\nYou kinda suck");
-
-							playing = false;
-
-							break;
-
-						} else {
-
-							System.out.println("You won: " + gamesWon + " games!");
-
-							playing = false;
-
-							break;
-
-						}
- 
-					}
-
-				} else if (currentRow == 10 && winCondition != 4) {
-
-					System.out.println("You lost. L bozo");
+					break;
 
 				}
+
+			} // end for
+
+			if (winCondition < codeMakerHole.length) {
+
+				System.out.println("You lost. L bozo \nyou Lost your win streak!\nhow are you so bad???");
+
+			}
+
+			System.out.println("\nDo you want to play again? Yes|No");
+
+			String awnser = sc.next();
+
+			if (awnser.equalsIgnoreCase("Yes")) {
+
+				System.out.println("Current wins: " + gamesWon + "\n");
+
+			} else {
+
+				System.out.println("You won: " + gamesWon + " game(s)!");
+
+				playing = false;
 
 			}
 
 		} while (playing == true);
- 
+
 		sc.close();
 
 	}
 
 }
- 
