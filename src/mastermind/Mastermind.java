@@ -28,7 +28,7 @@ public class Mastermind {
 		String[] codeMakerHole = masterMindFunctions.holesCheck();
 		}
 		sc.close();
- //hoi beau
+ //hoi beau werkt het nu wel?
 	}
  
 }
