@@ -5,12 +5,12 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Mastermind {
-	
+
 	static String[] colors = { "Green", "Yellow", "Red", "Purple", "Orange", "Blue" };
 	static String[] codeMakerHole = { "", "", "", "" };
 	static String[] codeBreakerHole = { "", "", "", "" };
 	static String[] secretCodeField = { "", "", "", "" };
-	
+
 	public static void main(String[] args) {
 		// ===========================================================================================================================================================================================================
 		// Scanner
@@ -28,12 +28,12 @@ public class Mastermind {
 		String black = FEEDBACKB + WHITE + "Black" + RESET;
 		String white = FEEDBACKW + BLACK + "White" + RESET;
 		String empty = "Empty";
-		
+
 		int gamesWon = 0;
 		int currentRow;
 		int winCondition = 0;
 		boolean playing = true;
-		
+
 		// start of the game
 		// ===========================================================================================================================================================================================================
 		do {

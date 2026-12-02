@@ -1,9 +1,9 @@
 package masterMind;
- 
+
 import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
- 
+
 public class MasterMindFunctions {
 	String[] colors = { "Green", "Yellow", "Red", "Purple", "Orange", "Blue" };
 	String[] codeMakerHoles;
@@ -12,7 +12,7 @@ public class MasterMindFunctions {
 	public int winCondition = 0;
 	public int codeLength = 0;
 	private Scanner sc = new Scanner(System.in);
- 
+
 	/**
 	 * In this method we ask the user how long the code should be. (This obviously
 	 * can't be larger than the integer limit or smaller than 1)
@@ -22,12 +22,12 @@ public class MasterMindFunctions {
 		double initialInput = 0;
 		int totalNum = 0;
 		while (false == isValid) {
- 
+
 			try {
 				System.out.print("Please choose a number for the code length: ");
- 
+
 				initialInput = sc.nextDouble();
- 
+
 				if (initialInput > Integer.MAX_VALUE) {
 					System.out.println("Enter a number smaller than " + Integer.MAX_VALUE);
 				} else if ((int) initialInput <= 0) {
@@ -44,25 +44,25 @@ public class MasterMindFunctions {
 		}
 		codeLength = totalNum;
 		return totalNum;
- 
+
 	}
- 
+
 	/**
 	 * In this method we generate a random code of the length that was defined in
 	 * the codeLengthGenerator.
 	 */
 	public String[] randomCodeGenerator() {
 		Random random = new Random();
- 
+
 		secretCodeFields = new String[codeLength];
- 
+
 		for (int i = 0; i != secretCodeFields.length; i++) {
 			secretCodeFields[i] = colors[random.nextInt(colors.length)];
 		}
- 
+
 		return secretCodeFields;
 	}
- 
+
 	public String[] userInputCheck() {
 		final String RESET = "\u001B[0m";
 		final String RED = "\u001B[31m";
@@ -86,7 +86,7 @@ public class MasterMindFunctions {
 		}
 		return codeBreakerHoles;
 	}
- 
+
 	/** In this method we compare the user input with the current secret code. */
 	public String[] holesCheck() {
 		MasterMindFunctions mSF = new MasterMindFunctions();
@@ -95,13 +95,13 @@ public class MasterMindFunctions {
 		final String BLACK = "\u001B[30m";
 		final String FEEDBACKB = "\u001b[37;40;1m";
 		final String FEEDBACKW = "\u001b[47;1m";
- 
+
 		String black = FEEDBACKB + WHITE + "Black" + RESET;
 		String white = FEEDBACKW + BLACK + "White" + RESET;
 		String empty = "Empty";
- 
+
 		codeMakerHoles = new String[codeLength];
- 
+
 //		Hole check
 		winCondition = 0;
 		for (int i = 0; i < codeBreakerHoles.length; i++) {
@@ -131,18 +131,18 @@ public class MasterMindFunctions {
 			System.out.print(guess + "|");
 		}
 		System.out.println("\n=========================\n");
- 
+
 		return codeMakerHoles;
 	}
- 
+
 	public boolean winCheck() {
 		boolean hasWon = false;
- 
+
 		if (winCondition == codeLength) {
 			System.out.println("You won");
 		}
- 
+
 		return hasWon;
 	}
- 
+
 }
