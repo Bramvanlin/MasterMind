@@ -89,7 +89,6 @@ public class MasterMindFunctions {
 
 	/** In this method we compare the user input with the current secret code. */
 	public String[] holesCheck() {
-		MasterMindFunctions mSF = new MasterMindFunctions();
 		final String RESET = "\u001B[0m";
 		final String WHITE = "\u001B[37m";
 		final String BLACK = "\u001B[30m";
