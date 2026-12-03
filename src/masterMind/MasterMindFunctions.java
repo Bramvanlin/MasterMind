@@ -42,6 +42,12 @@ public class MasterMindFunctions {
 				System.out.println("it has to be a number");
 			}
 		}
+		
+//		if (totalNum == 1) {
+//			System.out.println("That is kind of easy but okay brother :(");
+//			System.out.println("FUCK you!");
+//			totalNum = 247777777;
+//		}
 		codeLength = totalNum;
 		return totalNum;
 
@@ -133,15 +139,25 @@ public class MasterMindFunctions {
 
 		return codeMakerHoles;
 	}
+	
+	
+	public int currentRow() {
+		int row = 0;
+		
+		
+		
+		return row;
+	}
+	
 
 	public boolean winCheck() {
 		boolean hasWon = false;
 
 		if (winCondition == codeLength) {
 			System.out.println("You won");
+			hasWon = true;
 		}
 
 		return hasWon;
 	}
-
 }
