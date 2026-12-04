@@ -8,6 +8,8 @@ public class MasterMindFunctions {
 	String[] colors = { "Green", "Yellow", "Red", "Purple", "Orange", "Blue" };
 	String[] codeMakerHoles;
 	String[] codeBreakerHoles;
+	String[] codebreakerHolesInput;
+	String[] codeBreakerHolesCheck;
 	String[] secretCodeFields;
 	public int winCondition = 0;
 	public int codeLength = 0;
@@ -69,10 +71,19 @@ public class MasterMindFunctions {
 	 * if the input is not equal to any of the possible colors we make clear that the input is invalid
 	 * and we ask to try again
 	 * */
-	public String[] userInputCheck() {
+	public String[] userInput() {
 		final String RESET = "\u001B[0m";
 		final String RED = "\u001B[31m";
 		codeBreakerHoles = new String[codeLength];
+		for (int j = 0; j < codeBreakerHoles.length; j++) {
+			System.out.print("Choose a color that you want to place in hole " + (j + 1) + ": ");
+		}
+		return codeBreakerHolesInput;
+	}
+	
+	
+	
+	public String[] userInputCheck() {
 		for (int j = 0; j < codeBreakerHoles.length; j++) {
 			System.out.print("Choose a color that you want to place in hole " + (j + 1) + ": ");
 			boolean isValid;
@@ -90,7 +101,7 @@ public class MasterMindFunctions {
 				}
 			} while (isValid == false);
 		}
-		return codeBreakerHoles;
+		return codeBreakerHolesCheck;
 	}
  
 	/*

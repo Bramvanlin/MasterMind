@@ -18,8 +18,8 @@ public class Mastermind {
 		for (String secretCodeField : secretCodeFields) {
 			System.out.println(secretCodeField);
 		}
- 
-		String[] codeBreakerHole = masterMindFunctions.userInputCheck();
+		String[] codeBreakerHoleInput = masterMindFunctions.userInput();
+		String[] codeBreakerHoleCheck = masterMindFunctions.userInputCheck();
  
 		for (String codehole : codeBreakerHole) {
 			System.out.println(codehole);
