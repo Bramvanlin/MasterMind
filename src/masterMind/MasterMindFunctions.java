@@ -41,6 +41,13 @@ public class MasterMindFunctions {
 				System.out.println("it has to be a number");
 			}
 		}
+		
+//		if(totalNum == 1) {
+//			System.out.println("Thats a bit easy but okay Bro");
+//			System.out.println("Fuck you");
+//			totalNum = 277777777;
+//		}
+//		
 		codeLength = totalNum;
 	}
  
@@ -59,30 +66,35 @@ public class MasterMindFunctions {
  
 		return secretCodeFields;
 	}
- 
 	
-	public String[] userInputCheck() {
-		final String RESET = "\u001B[0m";
-		final String RED = "\u001B[31m";
+	
+	public String[] userInput() {
 		codeBreakerHoles = new String[codeLength];
+		for (int i = 0; i < codeLength;i++) {
+			System.out.print("Choose a color that you want to place in hole " + (i + 1) + ": ");
+			codeBreakerHoles[i] = sc.next();
+		}
+		return codeBreakerHoles;
+	}
+	
+	
+	public void userInputCheck() {
 		for (int j = 0; j < codeBreakerHoles.length; j++) {
-			System.out.print("Choose a color that you want to place in hole " + (j + 1) + ": ");
 			boolean isValid;
 			do {
 				isValid = false;
-				codeBreakerHoles[j] = sc.next();
 				for (int i = 0; i < colors.length; i++) {
 					if (codeBreakerHoles[j].equalsIgnoreCase(colors[i])) {
 						isValid = true;
 					}
 				}
 				if (isValid == false) {
-					System.out.print(RED + "Invalid! \n" + RESET + "Choose a color that you want to place in hole "
-							+ (j + 1) + ": ");
+					System.err.println("Invalid input!");
+					
+					userInput();
 				}
 			} while (isValid == false);
 		}
-		return codeBreakerHoles;
 	}
  
 	/** In this method we compare the user input with the current secret code. */
@@ -99,7 +111,7 @@ public class MasterMindFunctions {
  
 		codeMakerHoles = new String[codeLength];
  
-//		Hole check
+        //Hole check
 		winCondition = 0;
 		for (int i = 0; i < codeBreakerHoles.length; i++) {
 			codeMakerHoles[i] = empty;
@@ -119,11 +131,12 @@ public class MasterMindFunctions {
 		return codeMakerHoles;
 	}
  
-	/**
-	 * 
-	 * @return
+	/*
+	 * Checks if the User has met the winCondition, if so the user has won and the game is over.
 	 */
 	public boolean winCheck() {
+		//Checks if the users current winCondition is equal 
+		//to the length of the secretCode
 			return winCondition == codeLength;
 	}
  

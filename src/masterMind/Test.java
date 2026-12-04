@@ -25,7 +25,9 @@ public class Test {
 		for (int row = 1;row <= 10; row++) {
 			System.out.println("You are on row: "+ row);
 
-			String[] codeBreakerHoles = masterMindFunctions.userInputCheck();
+			String[] codeBreakerHoles = masterMindFunctions.userInput();
+			
+			masterMindFunctions.userInputCheck();
 
 			for (String codehole : codeBreakerHoles) {
 				System.out.println(codehole);
