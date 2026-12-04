@@ -1,4 +1,4 @@
-package MastermindTeam;
+package mastermind;
  
 import java.util.Scanner;
  
@@ -25,7 +25,8 @@ public class Mastermind {
 			System.out.println(codehole);
 		}
  
-		String[] codeMakerHole = masterMindFunctions.holesCheck();
+		String[] codeMakerHole = masterMindFunctions.compareUserInputWithSecretCode();
+		
 		}
 		sc.close();
 	}

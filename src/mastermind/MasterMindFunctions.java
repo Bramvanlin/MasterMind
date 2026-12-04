@@ -13,10 +13,11 @@ public class MasterMindFunctions {
 	public int codeLength = 0;
 	private Scanner sc = new Scanner(System.in);
  
-	/**
-	 * In this method we ask the user how long the code should be. (This obviously
-	 * can't be larger than the integer limit or smaller than 1)
-	 */
+	/*the input is based on how many secretCodeHoles they want
+	 * this function checks if the input is correct.
+	 * either the number is negative, to big or not even a number
+	 * if either of those are the case, we ask to give input again
+	 * */
 	public int codeLengthGenerator() {
 		boolean isValid = false;
 		double initialInput = 0;
@@ -48,8 +49,7 @@ public class MasterMindFunctions {
 	}
  
 	/**
-	 * In this method we generate a random code of the length that was defined in
-	 * the codeLengthGenerator.
+	 * in this function we generate a random code
 	 */
 	public String[] randomCodeGenerator() {
 		Random random = new Random();
@@ -63,6 +63,12 @@ public class MasterMindFunctions {
 		return secretCodeFields;
 	}
  
+	/*
+	 * in this function we ask what color they want to place in the holes
+	 * it checks if the input is equal to any of the possible colors you can place
+	 * if the input is not equal to any of the possible colors we make clear that the input is invalid
+	 * and we ask to try again
+	 * */
 	public String[] userInputCheck() {
 		final String RESET = "\u001B[0m";
 		final String RED = "\u001B[31m";
@@ -87,8 +93,12 @@ public class MasterMindFunctions {
 		return codeBreakerHoles;
 	}
  
-	/** In this method we compare the user input with the current secret code. */
-	public String[] holesCheck() {
+	/*
+	 * after every round of guessing we do a compareUserInputWithSecretCode
+	 * the holesCheck checks what value every pin has (black white empty)
+	 * if you get black for a pin you gain 1 wincondition
+ */
+	public String[] compareUserInputWithSecretCode() {
 		MasterMindFunctions mSF = new MasterMindFunctions();
 		final String RESET = "\u001B[0m";
 		final String WHITE = "\u001B[37m";
@@ -135,6 +145,8 @@ public class MasterMindFunctions {
 		return codeMakerHoles;
 	}
  
+	/** Checks if the User has met the winCondition, if so the user has won and the game is over.*/
+
 	public boolean winCheck() {
 		boolean hasWon = false;
  
