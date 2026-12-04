@@ -8,27 +8,42 @@ public class Test {
 		// TODO Auto-generated method stub
 		MasterMindFunctions masterMindFunctions = new MasterMindFunctions();
 		Scanner sc = new Scanner(System.in);
-		boolean isPlaying = true;
 
-		int totalNum = masterMindFunctions.codeLengthGenerator();
+		masterMindFunctions.codeLengthGenerator();
 	
 		String[] secretCodeFields = masterMindFunctions.randomCodeGenerator();
 
 		boolean hasWon = false;
+		boolean debug = true;
 		
-		for (int row = 1;row <= 10; row++) {
-			System.out.println("You are on row: "+ row);
+		if (debug == true) {
 			for (String secretCodeField : secretCodeFields) {
 				System.out.println(secretCodeField);
 			}
+		}
+		
+		for (int row = 1;row <= 10; row++) {
+			System.out.println("You are on row: "+ row);
 
-			String[] codeBreakerHole = masterMindFunctions.userInputCheck();
+			String[] codeBreakerHoles = masterMindFunctions.userInputCheck();
 
-			for (String codehole : codeBreakerHole) {
+			for (String codehole : codeBreakerHoles) {
 				System.out.println(codehole);
 			}
 
-			String[] codeMakerHole = masterMindFunctions.holesCheck();
+			String[] codeMakerHoles = masterMindFunctions.compareUserInputWithSecretCode();
+			
+			System.out.println("\n=========================");
+			System.out.print("|");
+			for (String pin : codeMakerHoles) {
+				System.out.print(pin + "|");
+			}
+			System.out.println("\n=========================");
+			System.out.print("|");
+			for (String guess : codeBreakerHoles) {
+				System.out.print(guess + "|");
+			}
+			System.out.println("\n=========================\n");
 			
 			hasWon = masterMindFunctions.winCheck();
 			
@@ -37,6 +52,7 @@ public class Test {
 				break;
 			}
 		}
+		
 		if(hasWon == false) {
 			System.out.println("you lost in 10 rows");
 			System.out.println("BROOO YOU FUCKING LOSER!!!! BROOOOOO-");

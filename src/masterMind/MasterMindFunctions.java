@@ -1,4 +1,4 @@
-package mastermind;
+package masterMind;
  
 import java.util.InputMismatchException;
 import java.util.Random;
@@ -17,7 +17,7 @@ public class MasterMindFunctions {
 	 * In this method we ask the user how long the code should be. (This obviously
 	 * can't be larger than the integer limit or smaller than 1)
 	 */
-	public int codeLengthGenerator() {
+	public void codeLengthGenerator() {
 		boolean isValid = false;
 		double initialInput = 0;
 		int totalNum = 0;
@@ -36,15 +36,12 @@ public class MasterMindFunctions {
 					totalNum = (int) initialInput;
 					isValid = true;
 				}
-				System.out.println(totalNum);
 			} catch (InputMismatchException ex) {
 				sc.nextLine();
 				System.out.println("it has to be a number");
 			}
 		}
 		codeLength = totalNum;
-		return totalNum;
- 
 	}
  
 	/**
@@ -63,6 +60,7 @@ public class MasterMindFunctions {
 		return secretCodeFields;
 	}
  
+	
 	public String[] userInputCheck() {
 		final String RESET = "\u001B[0m";
 		final String RED = "\u001B[31m";
@@ -88,8 +86,7 @@ public class MasterMindFunctions {
 	}
  
 	/** In this method we compare the user input with the current secret code. */
-	public String[] holesCheck() {
-		MasterMindFunctions mSF = new MasterMindFunctions();
+	public String[] compareUserInputWithSecretCode() {
 		final String RESET = "\u001B[0m";
 		final String WHITE = "\u001B[37m";
 		final String BLACK = "\u001B[30m";
@@ -119,30 +116,15 @@ public class MasterMindFunctions {
 				System.out.println(winCondition);
 			}
 		}
-//		Hole output
-		System.out.println("\n=========================");
-		System.out.print("|");
-		for (String pin : codeMakerHoles) {
-			System.out.print(pin + "|");
-		}
-		System.out.println("\n=========================");
-		System.out.print("|");
-		for (String guess : codeBreakerHoles) {
-			System.out.print(guess + "|");
-		}
-		System.out.println("\n=========================\n");
- 
 		return codeMakerHoles;
 	}
  
+	/**
+	 * 
+	 * @return
+	 */
 	public boolean winCheck() {
-		boolean hasWon = false;
- 
-		if (winCondition == codeLength) {
-			System.out.println("You won");
-		}
- 
-		return hasWon;
+			return winCondition == codeLength;
 	}
  
 }
